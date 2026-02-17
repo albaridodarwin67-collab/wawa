@@ -65,9 +65,15 @@ border-radius:10px;
 text-align:center;
 }
 
-.card img{width:100%;border-radius:10px;}
-.price{color:#ff6600;font-size:18px;}
+/* FIXED IMAGE STYLE */
+.card img{
+width:100%;
+height:220px;      /* same size for all images */
+object-fit:cover;  /* prevents stretching */
+border-radius:10px;
+}
 
+.price{color:#ff6600;font-size:18px;}
 .hide{display:none;}
 
 .add-btn{
@@ -130,42 +136,42 @@ cursor:pointer;
 <div class="products">
 
 <div class="card sport men">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Running Shoes">
 <h3>Running Shoes</h3>
 <p class="price">$80</p>
 <button class="add-btn" onclick="addToCart('Running Shoes',80)">Add to Cart</button>
 </div>
 
 <div class="card casual men">
-<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77">
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500" alt="Casual Sneakers">
 <h3>Casual Sneakers</h3>
 <p class="price">$60</p>
 <button class="add-btn" onclick="addToCart('Casual Sneakers',60)">Add to Cart</button>
 </div>
 
 <div class="card sport women">
-<img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5">
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500" alt="Women Sport Shoes">
 <h3>Women Sport Shoes</h3>
 <p class="price">$75</p>
 <button class="add-btn" onclick="addToCart('Women Sport Shoes',75)">Add to Cart</button>
 </div>
 
 <div class="card casual women">
-<img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06">
+<img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=500" alt="Women Casual Shoes">
 <h3>Women Casual</h3>
 <p class="price">$65</p>
 <button class="add-btn" onclick="addToCart('Women Casual',65)">Add to Cart</button>
 </div>
 
 <div class="card slippers men">
-<img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6">
+<img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?w=500" alt="Men Slippers">
 <h3>Men Slippers</h3>
 <p class="price">$25</p>
 <button class="add-btn" onclick="addToCart('Men Slippers',25)">Add to Cart</button>
 </div>
 
 <div class="card slippers women">
-<img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de">
+<img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=500" alt="Women Slippers">
 <h3>Women Slippers</h3>
 <p class="price">$30</p>
 <button class="add-btn" onclick="addToCart('Women Slippers',30)">Add to Cart</button>
@@ -197,13 +203,13 @@ cursor:pointer;
 
 <script>
 
-/* ---------- PAGE NAVIGATION ---------- */
+/* PAGE NAVIGATION */
 function showPage(pageId){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.getElementById(pageId).classList.add("active");
 }
 
-/* ---------- FILTER ---------- */
+/* FILTER */
 function filterProduct(category){
 let items=document.querySelectorAll(".card");
 
@@ -216,7 +222,7 @@ item.classList.add("hide");
 });
 }
 
-/* ---------- CART SYSTEM ---------- */
+/* CART SYSTEM */
 let cart=[];
 
 function addToCart(name,price){
@@ -250,7 +256,7 @@ cart.splice(index,1);
 updateCart();
 }
 
-/* ---------- CHECKOUT ---------- */
+/* CHECKOUT */
 function placeOrder(e){
 e.preventDefault();
 
